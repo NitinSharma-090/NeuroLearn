@@ -27,7 +27,7 @@ public class Main {
             return s.toString();
         } catch (Exception e) { throw new RuntimeException(e); }
     }
- // neurolearn
+ 
  static void login()throws SQLException{String email=ask("Email"),pw=password("Password");try(Connection c=DB.get();PreparedStatement p=query(c,"SELECT id,name FROM users WHERE email=? AND password_hash=?",email,hash(pw));ResultSet r=p.executeQuery()){if(!r.next()){System.out.println(R+"Incorrect email or password"+Z);return;}userId=r.getInt(1);userName=r.getString(2);}app();}
  static void signup()throws SQLException{String n=ask("Full name"),e=ask("Email"),p=password("Password (6+ characters)"),b=password("Confirm password");if(n.isBlank()||!e.matches("[^@ ]+@[^@ ]+\\.[^@ ]+")||p.length()<6||!p.equals(b)){System.out.println(R+"Invalid details or passwords do not match."+Z);return;}update("INSERT INTO users(name,email,password_hash) VALUES(?,?,?)",n,e,hash(p));ok("Account created. Please sign in.");}
  static void app(){while(true){header("Welcome, "+userName+" | "+LocalDate.now());System.out.println(" [1] Dashboard          [2] Planner & Tasks\n [3] Subjects & Marks   [4] Analytics\n [5] Daily Goals        [6] Focus Timer\n [7] Start Quiz         [0] Sign out");int n=number("Select",0,7);if(n==0){userId=0;userName=null;return;}try{switch(n){case 1->dashboard();case 2->tasks();case 3->marks();case 4->analytics();case 5->goals();case 6->focus();case 7->quiz();}}catch(SQLException|IllegalArgumentException e){error(e);}waitKey();}}
